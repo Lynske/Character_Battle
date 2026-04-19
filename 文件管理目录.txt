@@ -1,0 +1,140 @@
+电子斗蛐蛐 - 文件管理目录
+本文档介绍项目所有文件夹和文件的含义，方便开发者理解和维护代码。
+——————————旧版本文件（已废弃，可删除或备份——————————
+main.py              - 旧版主入口（已被 main_new.py 替代）
+settings.py          - 旧版配置文件（已被 config/__init__.py 替代）
+sprites.py           - 旧版精灵类（已被 characters/、entities/ 替代）
+
+————————————————————— —————————————————————
+新版本 = 根目录main + 文档txt
+        核心core + 组建components 实体entities + 
+        角色characters + 技能系统skills + 状态效果buffs +
+        系统层systems（物理+战斗+子弹+状态+技能+渲染） +
+        管理层managers + 配置层confi + 资源目录asset +
+        代码备份代码版本备份 + 其他文件         
+
+【快速修改指南】
+修改角色数值    → config/__init__.py
+添加新角色      → characters/ 新建文件 + config/__init__.py 添加配置
+添加新技能      → skills/ 新建文件
+添加新状态      → buffs/ 新建文件
+修改游戏规则    → systems/ 对应系统文件
+修改界面显示    → systems/render_system.py
+————————————————————— —————————————————————
+【根目录文件】
+main_new.py          - 游戏主入口文件，包含游戏主循环、界面切换、事件处理
+build.py             - 打包脚本，用于将游戏打包成可执行文件
+
+【核心层 - core/】
+core/__init__.py     - 核心模块初始化
+core/component.py    - 组件基类，所有组件的父类
+core/entity.py       - 实体基类，所有游戏对象的父类
+core/event_bus.py    - 事件总线，处理游戏内事件通信（碰撞、伤害、死亡等）
+core/system.py       - 系统基类，所有系统的父类
+
+【组件层 - components/】
+components/__init__.py      - 组件模块初始化，导出所有组件
+components/health.py        - 生命值组件：血量、受伤、治疗、死亡判定
+components/physics.py       - 物理组件：位置、速度、碰撞半径、移动
+components/render.py        - 渲染组件：图片、尺寸、缩放、图层
+components/shield.py        - 护盾组件：护盾值、吸收伤害
+components/rage.py          - 怒气组件：怒气值积累、大招触发
+components/buff_container.py - 状态容器：管理角色身上的buff
+components/skill_container.py - 技能容器：管理角色的技能列表
+
+【实体层 - entities/】
+entities/__init__.py        - 实体模块初始化，导出所有实体工厂函数
+entities/character.py       - 角色实体基类和工厂函数
+entities/projectile.py      - 子弹实体类和工厂函数
+entities/armor.py           - 护盾实体类和工厂函数
+
+————————————————————— —————————————————————
+
+【角色定义 - characters/】
+characters/__init__.py      - 角色模块初始化，导出所有角色工厂函数
+characters/bartender.py     - 酒保角色：远程攻击，扔酒瓶
+characters/knight.py        - 骑士角色：近战攻击，碰撞伤害
+characters/chef.py          - 疯狂厨师角色：连发食材，披萨大招
+characters/pastor.py        - 十字牧师角色：命中回血，召唤护盾
+
+【技能系统 - skills/】
+skills/__init__.py          - 技能模块初始化，导出所有技能类
+skills/base_skill.py        - 技能基类
+skills/projectile_attack.py - 远程攻击技能类
+skills/melee_attack.py      - 近战攻击技能类
+skills/passive_skill.py     - 被动技能类
+
+【状态效果 - buffs/】
+buffs/__init__.py           - 状态效果模块初始化
+buffs/base_buff.py          - 状态效果基类
+buffs/poison.py             - 中毒状态：持续伤害
+buffs/burn.py               - 燃烧状态：持续伤害
+buffs/regen.py              - 再生状态：持续回血
+
+【系统层 - systems/】
+systems/__init__.py          - 系统模块初始化，导出所有系统
+systems/physics_system.py    - 物理系统：移动、边界碰撞、角色间碰撞
+systems/combat_system.py     - 战斗系统：近战伤害、护盾减伤、死亡判定
+systems/projectile_system.py - 子弹系统：子弹移动、命中检测、伤害计算
+systems/buff_system.py       - 状态系统：buff更新、效果触发
+systems/skill_system.py      - 技能系统：技能冷却、技能触发
+systems/render_system.py     - 渲染系统：绘制角色、子弹、护盾、血条、特效
+
+————————————————————— —————————————————————
+
+【管理层 - managers/】
+managers/__init__.py        - 管理器模块初始化
+managers/entity_manager.py  - 实体管理器：创建、删除、查询实体
+managers/effect_manager.py  - 特效管理器：伤害数字、治疗数字
+managers/sound_manager.py   - 音效管理器：播放音效
+
+【配置层 - config/】
+config/__init__.py          - 游戏配置文件
+                            - 所有可调整的数值都在这里
+                            - 包括：角色属性、子弹属性、地图尺寸、音量等
+【资源目录 - assets/】
+assets/image/               - 图片资源目录
+    ├── Bartender.png           - 酒保角色图片
+    ├── Knight.png              - 骑士角色图片
+    ├── CrazyChef.png           - 疯狂厨师图片
+    ├── CrossPastor.png         - 十字牧师图片
+    ├── Bullet_WineBottle.png   - 酒瓶子弹
+    ├── Bullet_Bacon.png        - 培根子弹
+    ├── Bullet_Tomato.png       - 番茄子弹
+    ├── Bullet_Strawberry.png   - 草莓子弹
+    ├── Bullet_Pizza.png        - 披萨子弹
+    ├── Bullets_GoldenCross.png - 黄金十字架子弹
+    └── Armor_HolyCross.png     - 神圣十字架护盾
+
+assets/sound/               - 音效资源目录
+    ├── 11325622-glass-breaking-sound-effect-240679.mp3  - 酒瓶破碎音效
+    ├── dragon-studio-sword-slice-393847.mp3             - 挥剑音效
+    ├── floraphonic-swing-whoosh-5-198498.mp3            - 扔东西音效
+    └── universfield-single-church-bell-156463.mp3       - 死亡钟声音效
+
+————————————————————— —————————————————————
+
+【代码备份 - 代码版本备份/】
+存放旧版本代码备份，按日期命名，方便回溯
+
+【其他目录】
+__pycache__/               - Python编译缓存，自动生成，可忽略
+.vscode/                   - VS Code配置目录
+.launcher/                 - 打包后的启动器目录
+
+【架构说明 - ECS模式】
+本项目采用 ECS（Entity-Component-System）架构：
+1. Entity（实体）   - 游戏对象，如角色、子弹、护盾
+2. Component（组件） - 数据容器，如血量、位置、图片
+3. System（系统）    - 逻辑处理，如物理系统、战斗系统
+优点：
+- 数据与逻辑分离
+- 易于扩展新角色、新技能
+- 代码复用性高
+
+
+
+
+
+
+

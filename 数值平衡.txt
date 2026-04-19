@@ -1,0 +1,142 @@
+# settings.py
+import math
+
+import os
+import sys
+# 动态获取基础目录
+if getattr(sys, 'frozen', False):
+    # 打包环境：根目录就是当前工作目录
+    BASE_DIR = os.path.abspath(os.getcwd())
+else:
+    # 开发环境：当前文件所在的目录
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# 所有的资源路径都要基于这个 BASE_DIR
+ASSETS_DIR = os.path.join(BASE_DIR, "assets")
+# 例如你的图片目录：
+# IMG_DIR = os.path.join(ASSETS_DIR, "images")
+
+
+# --- 窗口与地图设置 (决定舞台的大小) ---
+SCREEN_WIDTH = 750   # 整个游戏窗口的宽度 (单位: 像素)
+SCREEN_HEIGHT = 750  # 整个游戏窗口的高度 (单位: 像素)
+FPS = 60             # 游戏每秒运行的帧数 (数值越高游戏画面越流畅)
+
+# 战斗地图区域 (定义角色活动的“白色正方形”范围)
+MAP_LEFT = 100       # 白色广场左边界坐标 (距离窗口左边100像素)
+MAP_RIGHT = 650      # 白色广场右边界坐标 (100基础+550地图宽)
+MAP_TOP = 100        # 白色广场上边界坐标 (距离窗口顶端100像素)
+MAP_BOTTOM = 650     # 白色广场下边界坐标 (100基础+550地图高)
+
+# --- 物理与控制 (决定手感和反弹逻辑) ---
+SPACE_SPEED_MULTIPLIER = 3.0  # 修改此处可以调整“按住空格键”后的游戏总倍速
+# 碰撞偏向弧度 (决定角色撞墙后反弹的方向是否会发生随机偏移)
+# 修改 20 这个数字即可：15~30度之间，数值越大反弹的方向越不可预测
+BOUNCE_ANGLE_OFFSET = 20 * (math.pi / 180) 
+
+# --- UI/UX 尺寸 (决定视觉提示的大小) ---
+HP_BAR_WIDTH = 100      # 血条的总宽度
+HP_BAR_HEIGHT = 15      # 血条的总高度
+HP_BAR_OFFSET_Y = 25    # 修改此处可调整血条距离角色头顶的高度
+DAMAGE_NUM_SPEED = 1    # 修改此处可调整黄色伤害数字向上飘走的速度
+
+# --- 角色属性定义 (核心平衡性调整区) ---
+
+# 1. 酒保 Bartender (远程平衡型)
+BARTENDER_HP = 910             # 酒保的总血量
+BARTENDER_ATTACK_INTERVAL = 650 # 两次扔瓶子的间隔时间 (毫秒，越小攻速越快)
+BARTENDER_BULLET_SPEED = 8      # 酒瓶飞行的速度
+BARTENDER_BULLET_DMG = 65       # 每个酒瓶造成的伤害值
+
+# 2. 骑士 Knight (高血量近战坦克)
+KNIGHT_HP = 2300               # 骑士的总血量 (因为要近身肉搏，所以血厚)
+KNIGHT_SPEED = 4               # 骑士的移动速度 (比普通角色稍快一点)
+KNIGHT_DMG = 150               # 每次身体碰撞造成扣血的伤害值
+KNIGHT_HIT_COOLDOWN = 1000     # 碰撞伤害的冷却时间 (1000毫秒，防止瞬间秒杀)
+
+# 3. 疯狂厨师 CrazyChef (爆发型技术位)
+CHEF_HP = 760                 # 厨师的总血量 (血量较薄)
+CHEF_BULLET_SPEED = 8          # 所有食材子弹的飞行速度
+CHEF_DMG_BACON = 50            # 培根的伤害
+CHEF_DMG_TOMATO = 20           # 番茄的伤害
+CHEF_DMG_STRAWBERRY = 20       # 草莓的伤害
+CHEF_DMG_PIZZA = 555           # 大招：披萨的巨额伤害
+CHEF_COMBO_SUB_INTERVAL = 200  # 连发三样食材时的动作快慢 (0.2秒一发)
+CHEF_COMBO_COOLDOWN = 2000     # 厨师整套连招结束后的冷却时间 (5秒)
+CHEF_PIZZA_DELAY = 500         # 触发大招条件后，披萨生成的延迟时间 (0.5秒)
+
+# --- 4. 十字牧师 CrossPastor (防御回复型) ---
+PASTOR_HP = 460                # 牧师本体血量
+PASTOR_SPEED = 4               # 牧师移动速度
+PASTOR_SHOT_INTERVAL = 360     # 牧师攻击间隔（毫秒）
+PASTOR_BULLET_DMG = 8         # 牧师子弹伤害
+PASTOR_HEAL_ON_HIT = 3        # 击中敌人后给自己回血的数值
+PASTOR_SUMMON_THRESHOLD = 100   # 血量低于多少时召唤护盾
+# --- 神圣十字架 (Armor_HolyCross) ---
+# 前缀全部统一为 ARMOR_HOLYCROSS_
+ARMOR_HOLYCROSS_HP_MAX = 2000        # 护盾最大血量
+ARMOR_HOLYCROSS_ORBIT_RADIUS = 80    # 护盾环绕牧师的半径
+ARMOR_HOLYCROSS_ROTATE_SPEED = 0.10  # 护盾旋转速度
+# 素材 (遵循前缀命名规范)
+IMG_PASTOR = "CrossPastor"           # 牧师图片名称
+IMG_BULLET_CROSS = "Bullets_GoldenCross"  # 子弹图片名称
+IMG_ARMOR_CROSS = "Armor_HolyCross"      # 护盾图片名称
+# 尺寸
+SIZE_CHAR_PASTOR = 80                # 牧师角色大小
+SIZE_BULLET_GOLDENCROSS = 30         # 子弹大小
+SIZE_ARMOR_HOLYCROSS = 110            # 护盾大小
+
+
+# --- 角色独立尺寸定义 ---
+SIZE_CHAR_BARTENDER = 80   # 酒保的宽度
+SIZE_CHAR_KNIGHT = 90     # 骑士的宽度 (让他看起来更像坦克)
+SIZE_CHAR_CHEF = 90        # 厨师的宽度
+
+# --- 子弹独立尺寸定义 ---
+SIZE_BULLET_BOTTLE = 18    # 酒瓶宽度
+SIZE_BULLET_BACON = 35     # 培根宽度
+SIZE_BULLET_TOMATO = 30    # 番茄宽度
+SIZE_BULLET_STRAWBERRY = 25 # 草莓宽度
+SIZE_BULLET_PIZZA_BASE = 40 # 披萨的基础宽度 (缩放前)
+# 披萨缩放倍率保持不变或单独调整
+SIZE_BULLET_PIZZA_SCALE = 3.0
+
+# 如果你想让披萨有一个绝对像素尺寸，也可以这样定义：
+# BULLET_PIZZA_FINAL_SIZE = 150
+
+# --- 在 settings.py 中添加以下几行 ---
+IMG_BARTENDER = "Bartender"     # 对应 assets/image/Bartender.png
+IMG_KNIGHT = "Knight"           # 对应 assets/image/Knight.png
+IMG_CHEF = "CrazyChef"          # 对应 assets/image/CrazyChef.png (这里一定要和你文件夹里的文件名一致)
+
+# 确保子弹的变量也存在
+IMG_BULLET_BOTTLE = "Bullets_Bottle"
+IMG_BULLET_BACON = "Bullets_Bacon"
+IMG_BULLET_TOMATO = "Bullets_Tomato"
+IMG_BULLET_STRAWBERRY = "Bullets_Strawberry"
+IMG_BULLET_PIZZA = "Bullets_Pizza"
+
+
+# --- 资源路径 (assets) ---
+IMG_DIR = "assets/image"  # 确保这个名字和报错里的一模一样，且路径正确
+
+# 1. 先定义路径变量 (顺序在前)
+SND_GLASS_BREAK = "assets/sound/11325622-glass-breaking-sound-effect-240679.mp3"
+SND_SWORD = "assets/sound/dragon-studio-sword-slice-393847.mp3"
+SND_THROW = "assets/sound/floraphonic-swing-whoosh-5-198498.mp3"
+SND_DEATH = "assets/sound/universfield-single-church-bell-156463.mp3"
+
+# 2. 再定义音量变量 (顺序在中)
+VOL_GLASS_BREAK = 0.4
+VOL_SWORD = 0.7
+VOL_THROW = 0.3
+VOL_DEATH = 0.8
+
+# 3. 最后定义字典 (顺序在后)
+# 这样字典在初始化时，就能找到上面已经声明过的变量名了
+SOUND_CONFIG = {
+    SND_GLASS_BREAK: VOL_GLASS_BREAK,
+    SND_SWORD: VOL_SWORD,
+    SND_THROW: VOL_THROW,
+    SND_DEATH: VOL_DEATH
+}
+
